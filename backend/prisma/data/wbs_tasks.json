@@ -1,0 +1,146 @@
+[
+ {
+  "code": "1.1",
+  "phase": "1단계. 사전 진단 및 착수",
+  "title": "NDA 체결 및 20분 인증 사전 진단",
+  "deliverable": "NDA, 인증·개인정보 리스크 우선순위 요약",
+  "owner": "CertLab / 고객사",
+  "startWeek": 1,
+  "durationWeeks": 1
+ },
+ {
+  "code": "1.2",
+  "phase": "1단계. 사전 진단 및 착수",
+  "title": "구독형 vCISO 리테이너 착수 및 Kick-off",
+  "deliverable": "리테이너 계약서, 착수 회의록",
+  "owner": "vCISO / 고객사",
+  "startWeek": 1,
+  "durationWeeks": 1
+ },
+ {
+  "code": "1.3",
+  "phase": "1단계. 사전 진단 및 착수",
+  "title": "인증 범위 확정 및 연간 보안 로드맵 수립",
+  "deliverable": "인증 범위 정의서, 연간 보안 로드맵",
+  "owner": "vCISO / 보안담당자",
+  "startWeek": 2,
+  "durationWeeks": 1
+ },
+ {
+  "code": "2.1",
+  "phase": "2단계. 현황 분석 및 갭 진단",
+  "title": "ISMS-P · ISO 27001 현황 진단 및 갭 분석",
+  "deliverable": "ISMS-P · ISO 27001 갭 분석표",
+  "owner": "vCISO / 현업",
+  "startWeek": 2,
+  "durationWeeks": 2
+ },
+ {
+  "code": "2.2",
+  "phase": "2단계. 현황 분석 및 갭 진단",
+  "title": "AI·Zero-Trust 개인정보 진단 (병행 옵션)",
+  "deliverable": "개인정보 처리 흐름도, 접근제어·PIA 대응표",
+  "owner": "vCISO / 개발·보안",
+  "startWeek": 3,
+  "durationWeeks": 2
+ },
+ {
+  "code": "2.3",
+  "phase": "2단계. 현황 분석 및 갭 진단",
+  "title": "경영진 리스크 보고 및 보완 우선순위 승인",
+  "deliverable": "경영진 리스크 보고서, 개선 과제 승인서",
+  "owner": "vCISO / 경영진",
+  "startWeek": 5,
+  "durationWeeks": 1
+ },
+ {
+  "code": "3.1",
+  "phase": "3단계. 보호대책 수립 및 secuPrivacy 연계",
+  "title": "보안 정책·지침 제개정 및 인증 증적 템플릿 배포",
+  "deliverable": "보안 정책/지침서, 인증 증적 템플릿",
+  "owner": "vCISO / 보안담당자",
+  "startWeek": 5,
+  "durationWeeks": 3
+ },
+ {
+  "code": "3.2",
+  "phase": "3단계. 보호대책 수립 및 secuPrivacy 연계",
+  "title": "현업 보호대책 이행 자문 및 조치 지원",
+  "deliverable": "이행 점검표, 기술적·관리적 조치 결과",
+  "owner": "현업 / vCISO",
+  "startWeek": 6,
+  "durationWeeks": 4
+ },
+ {
+  "code": "3.3",
+  "phase": "3단계. 보호대책 수립 및 secuPrivacy 연계",
+  "title": "secuPrivacy 콘솔 연동 (인벤토리·흐름·리스크 알림)",
+  "deliverable": "수집 항목 인벤토리, 흐름 추적·알림 설정",
+  "owner": "개발 / secuPrivacy",
+  "startWeek": 6,
+  "durationWeeks": 2
+ },
+ {
+  "code": "3.4",
+  "phase": "3단계. 보호대책 수립 및 secuPrivacy 연계",
+  "title": "동의 수집·항목별 암호화(AES-256-GCM·PQC) 적용",
+  "deliverable": "암호화 키/정책 설정, 동의 로그 체계",
+  "owner": "개발 / secuPrivacy",
+  "startWeek": 7,
+  "durationWeeks": 3
+ },
+ {
+  "code": "3.5",
+  "phase": "3단계. 보호대책 수립 및 secuPrivacy 연계",
+  "title": "제3자 제공 관리·자동 파기·PDF 파기 증명서 적용",
+  "deliverable": "자동 파기 룰, PDF 파기 증명서 발급 체계",
+  "owner": "보안 / secuPrivacy",
+  "startWeek": 9,
+  "durationWeeks": 2
+ },
+ {
+  "code": "4.1",
+  "phase": "4단계. 증적 검증 및 모의 심사",
+  "title": "인증 증적 패키지 최종 점검 및 보완",
+  "deliverable": "최종 증적 패키지, 결함 사전 보완 목록",
+  "owner": "vCISO / 보안담당자",
+  "startWeek": 11,
+  "durationWeeks": 2
+ },
+ {
+  "code": "4.2",
+  "phase": "4단계. 증적 검증 및 모의 심사",
+  "title": "secuPrivacy 감사 로그·리스크 알림 조치 이력 검증",
+  "deliverable": "감사 로그 검증서, 알림 조치 이력 리포트",
+  "owner": "vCISO / secuPrivacy",
+  "startWeek": 11,
+  "durationWeeks": 2
+ },
+ {
+  "code": "4.3",
+  "phase": "4단계. 증적 검증 및 모의 심사",
+  "title": "심사 대응 가이드 기반 모의 심사 및 경영진 보고",
+  "deliverable": "모의 심사 결과보고서, 심사 대응 가이드",
+  "owner": "vCISO / 경영진",
+  "startWeek": 12,
+  "durationWeeks": 2
+ },
+ {
+  "code": "5.1",
+  "phase": "5단계. 본심사 대응 및 사후 상시 운영",
+  "title": "인증 본심사 수검 및 현장 대응 지원",
+  "deliverable": "본심사 수검 기록, 부적합 사항 목록",
+  "owner": "전사 / vCISO",
+  "startWeek": 14,
+  "durationWeeks": 2
+ },
+ {
+  "code": "5.2",
+  "phase": "5단계. 본심사 대응 및 사후 상시 운영",
+  "title": "결함 보완조치 완료 및 사후 vCISO 상시 자문 전환",
+  "deliverable": "인증 취득 완료서, 사후심사 상시 운영 계획",
+  "owner": "vCISO / 고객사",
+  "startWeek": 15,
+  "durationWeeks": 2
+ }
+]

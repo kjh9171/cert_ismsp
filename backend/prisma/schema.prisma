@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =====================================
+// Enums
+// =====================================
+enum Role {
+  SUPER_ADMIN
+  TENANT_ADMIN
+  AUDITOR
+}
+
+enum CertMode {
+  SINGLE
+  MULTI
+}
+
+enum AuditType {
+  INITIAL
+  SURVEILLANCE
+  RENEWAL
+}
+
+enum WbsStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  ON_HOLD
+}
+
+enum ChecklistCategory {
+  REQUIRED
+  OPTIONAL
+}
+
+enum CertScope {
+  COMMON
+  ISMS
+  ISMS_P
+}
+
+enum OperatingStatus {
+  Y
+  N
+  NA
+}
+
+enum DocumentCategory {
+  POLICY
+  GUIDELINE
+  PROCEDURE
+  RECORD
+  EVIDENCE
+}
+
+enum DocumentStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+// =====================================
+// Core Models (Multi-tenant Isolated)
+// =====================================
+model Tenant {
+  id                 String   @id @default(uuid()) @db.Uuid
+  name               String
+  bizNo              String?  @map("biz_no")
+  certMode           CertMode @default(SINGLE) @map("cert_mode")
+  isSpecialExemption Boolean  @default(false) @map("is_special_exemption")
+  projectStartDate   DateTime @default(dbgenerated("'2027-01-04'::date")) @map("project_start_date") @db.Date
+  targetWeeks        Int      @default(16) @map("target_weeks")
+  retainerMonths     Int      @default(3) @map("retainer_months")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  users                User[]
+  wbsTasks             WbsTask[]
+  certApplication      CertApplication?
+  submissionChecklists SubmissionChecklist[]
+  soaControls          SoaControl[]
+  documents            Document[]
+  auditLogs            AuditLog[]
+
+  @@map("tenants")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String
+  role         Role     @default(TENANT_ADMIN)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  tenant            Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  uploadedDocuments Document[] @relation("UploadedBy")
+  auditLogs         AuditLog[]
+
+  @@index([tenantId])
+  @@map("users")
+}
+
+model WbsTask {
+  id            String    @id @default(uuid()) @db.Uuid
+  tenantId      String    @map("tenant_id") @db.Uuid
+  code          String
+  phase         String
+  title         String
+  deliverable   String    @default("")
+  owner         String    @default("")
+  startWeek     Int       @map("start_week")
+  durationWeeks Int       @map("duration_weeks")
+  status        WbsStatus @default(NOT_STARTED)
+  progress      Int       @default(0)
+  sortOrder     Int       @default(0) @map("sort_order")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, code])
+  @@index([tenantId, sortOrder])
+  @@map("wbs_tasks")
+}
+
+model CertApplication {
+  id                 String    @id @default(uuid()) @db.Uuid
+  tenantId           String    @unique @map("tenant_id") @db.Uuid
+  companyName        String    @default("") @map("company_name")
+  bizNo              String    @default("") @map("biz_no")
+  ceoName            String    @default("") @map("ceo_name")
+  phone              String    @default("")
+  address            String    @default("")
+  email              String    @default("")
+  auditType          AuditType @default(INITIAL) @map("audit_type")
+  scopeName          String    @default("") @map("scope_name")
+  personalInfoCount  String    @default("") @map("personal_info_count")
+  isSpecialExemption Boolean   @default(false) @map("is_special_exemption")
+  certCount          Int       @default(1) @map("cert_count")
+  totalStaff         Int       @default(0) @map("total_staff")
+  dupStaff           Int       @default(0) @map("dup_staff")
+  totalSystems       Int       @default(0) @map("total_systems")
+  dupSystems         Int       @default(0) @map("dup_systems")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("cert_applications")
+}
+
+model SubmissionChecklist {
+  id               String            @id @default(uuid()) @db.Uuid
+  tenantId         String            @map("tenant_id") @db.Uuid
+  docCode          String            @map("doc_code")
+  title            String
+  category         ChecklistCategory
+  conditionNote    String?           @map("condition_note")
+  isReady          Boolean           @default(false) @map("is_ready")
+  linkedDocumentId String?           @map("linked_document_id") @db.Uuid
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  linkedDocument Document? @relation(fields: [linkedDocumentId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, docCode])
+  @@index([tenantId])
+  @@map("submission_checklists")
+}
+
+model SoaControl {
+  id              String          @id @default(uuid()) @db.Uuid
+  tenantId        String          @map("tenant_id") @db.Uuid
+  controlCode     String          @map("control_code")
+  domain          String
+  title           String
+  certScope       CertScope       @default(COMMON) @map("cert_scope")
+  operatingStatus OperatingStatus @default(Y) @map("operating_status")
+  description     String          @default("")
+  relatedDoc      String          @default("") @map("related_doc")
+  evidenceRecord  String          @default("") @map("evidence_record")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, controlCode])
+  @@index([tenantId, domain])
+  @@index([tenantId, operatingStatus])
+  @@map("soa_controls")
+}
+
+model Document {
+  id               String           @id @default(uuid()) @db.Uuid
+  tenantId         String           @map("tenant_id") @db.Uuid
+  category         DocumentCategory
+  title            String
+  version          String           @default("1.0")
+  certScope        CertScope        @default(COMMON) @map("cert_scope")
+  owner            String           @default("")
+  status           DocumentStatus   @default(ACTIVE)
+  filePath         String?          @map("file_path")
+  originalFileName String?          @map("original_file_name")
+  mimeType         String?          @map("mime_type")
+  nextReviewDate   DateTime?        @map("next_review_date") @db.Date
+  uploadedById     String?          @map("uploaded_by_id") @db.Uuid
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  tenant     Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  uploadedBy User?                 @relation("UploadedBy", fields: [uploadedById], references: [id], onDelete: SetNull)
+  checklists SubmissionChecklist[]
+
+  @@index([tenantId, category])
+  @@map("documents")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  action     String
+  targetType String   @map("target_type")
+  targetId   String?  @map("target_id")
+  detail     Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt])
+  @@map("audit_logs")
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+backend/dist/
+frontend/dist/
+frontend/build/
+
+# Env & secrets
+.env
+.env.local
+*.local
+
+# Uploads (runtime volume)
+backend/uploads/
+uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Prisma
+backend/prisma/migrations/dev.db*
+
+# Reference / client deliverables (내부 양식·고객사 산출물 — 공개 리포지토리에서 제외, 로컬에는 보존)
+docs/
