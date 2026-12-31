@@ -49,7 +49,7 @@ function ApplicationPreview({ form }: { form: FormState }) {
   const dateStr = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
 
   return (
-    <div className="print-area mx-auto w-full max-w-[720px] bg-white p-8 text-[12px] leading-relaxed text-black shadow-card ring-1 ring-slate-200 sm:p-10">
+    <div className="doc-sheet print-area mx-auto w-full max-w-[720px] rounded-[4px] bg-white p-8 text-[12px] leading-relaxed text-black shadow-soft ring-1 ring-slate-200/80 sm:p-11">
       <div className="text-center">
         <p className="text-[11px] font-bold text-slate-500">[붙임1]</p>
         <h2 className="mt-1 text-[22px] font-black tracking-tight text-black">
@@ -337,18 +337,20 @@ function ApplicationFormTab({
       </div>
 
       {/* 실시간 미리보기 */}
-      <div className="xl:sticky xl:top-20 xl:self-start">
+      <div className="xl:sticky xl:top-[88px] xl:self-start">
         <div className="mb-3 flex items-center justify-between print:hidden">
           <span className="inline-flex items-center gap-1.5 text-[12px] font-black text-slate-500">
-            <FileText size={15} />
+            <FileText size={15} className="text-brand-600" />
             붙임1 실시간 미리보기
           </span>
-          <button type="button" className="btn-secondary btn-sm" onClick={() => window.print()}>
+          <button type="button" className="btn-primary btn-sm" onClick={() => window.print()}>
             <Printer size={15} />
             인쇄 / PDF
           </button>
         </div>
-        <ApplicationPreview form={form} />
+        <div className="rounded-[22px] border border-slate-200/70 bg-gradient-to-b from-slate-200/70 to-slate-300/40 p-3 shadow-inner-line sm:p-7 print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
+          <ApplicationPreview form={form} />
+        </div>
       </div>
     </div>
   );
@@ -569,12 +571,14 @@ export default function ApplicationPage() {
             붙임1 신청서 자동 생성·인쇄와 붙임1~6 제출서류 준비 상태를 관리합니다.
           </p>
         </div>
-        <div className="flex rounded-xl bg-slate-200/70 p-1">
+        <div className="flex rounded-2xl border border-slate-200/70 bg-slate-200/60 p-1.5 shadow-inner-line">
           <button
             type="button"
             onClick={() => setTab("form")}
-            className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-[13px] font-black transition ${
-              tab === "form" ? "bg-white text-brand-700 shadow" : "text-slate-500 hover:text-ink"
+            className={`flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-black transition-all duration-200 ${
+              tab === "form"
+                ? "bg-white text-brand-700 shadow-soft"
+                : "text-slate-500 hover:bg-white/60 hover:text-ink"
             }`}
           >
             <FileText size={16} />
@@ -583,8 +587,10 @@ export default function ApplicationPage() {
           <button
             type="button"
             onClick={() => setTab("checklist")}
-            className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-[13px] font-black transition ${
-              tab === "checklist" ? "bg-white text-brand-700 shadow" : "text-slate-500 hover:text-ink"
+            className={`flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-black transition-all duration-200 ${
+              tab === "checklist"
+                ? "bg-white text-brand-700 shadow-soft"
+                : "text-slate-500 hover:bg-white/60 hover:text-ink"
             }`}
           >
             <ListChecks size={16} />

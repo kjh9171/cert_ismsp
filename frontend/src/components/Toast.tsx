@@ -30,16 +30,22 @@ const ICONS: Record<ToastType, typeof CheckCircle2> = {
   info: Info,
 };
 
+const ACCENT: Record<ToastType, string> = {
+  success: "bg-emerald-500",
+  error: "bg-red-500",
+  info: "bg-brand-600",
+};
+
 const STYLES: Record<ToastType, string> = {
-  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  error: "border-red-200 bg-red-50 text-red-800",
-  info: "border-blue-200 bg-blue-50 text-blue-800",
+  success: "border-emerald-200/90 bg-white text-emerald-900",
+  error: "border-red-200/90 bg-white text-red-900",
+  info: "border-brand-200/90 bg-white text-brand-900",
 };
 
 const ICON_STYLES: Record<ToastType, string> = {
-  success: "text-emerald-600",
-  error: "text-red-600",
-  info: "text-blue-600",
+  success: "bg-emerald-50 text-emerald-600",
+  error: "bg-red-50 text-red-600",
+  info: "bg-brand-50 text-brand-600",
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -68,21 +74,24 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed right-4 top-4 z-[120] flex w-[min(92vw,400px)] flex-col gap-2">
+      <div className="pointer-events-none fixed right-4 top-4 z-[120] flex w-[min(92vw,400px)] flex-col gap-2.5">
         {toasts.map((t) => {
           const Icon = ICONS[t.type];
           return (
             <div
               key={t.id}
               role="alert"
-              className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold shadow-pop ${STYLES[t.type]}`}
+              className={`pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-xl border py-3 pl-3.5 pr-3 text-[13px] font-bold leading-snug shadow-pop animate-fade-up ${STYLES[t.type]}`}
             >
-              <Icon size={18} className={`mt-0.5 shrink-0 ${ICON_STYLES[t.type]}`} />
-              <span className="flex-1 leading-snug">{t.message}</span>
+              <span className={`absolute inset-y-0 left-0 w-[3.5px] ${ACCENT[t.type]}`} />
+              <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${ICON_STYLES[t.type]}`}>
+                <Icon size={16} strokeWidth={2.4} />
+              </span>
+              <span className="flex-1 pt-0.5">{t.message}</span>
               <button
                 type="button"
                 onClick={() => remove(t.id)}
-                className="shrink-0 rounded p-0.5 opacity-60 transition hover:opacity-100"
+                className="shrink-0 rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                 aria-label="알림 닫기"
               >
                 <X size={15} />

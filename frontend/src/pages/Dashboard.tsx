@@ -26,13 +26,27 @@ import { Card, CardHeader, ErrorState, ProgressBar, Skeleton } from "../componen
 
 type Tone = "brand" | "emerald" | "amber" | "violet" | "navy" | "red";
 
-const TONE_BG: Record<Tone, string> = {
-  brand: "bg-blue-50 text-brand-600",
-  emerald: "bg-emerald-50 text-emerald-600",
-  amber: "bg-amber-50 text-amber-600",
-  violet: "bg-violet-50 text-violet-600",
-  navy: "bg-navy-50 text-navy-800",
-  red: "bg-red-50 text-red-600",
+const TONE_TILE: Record<Tone, string> = {
+  brand:
+    "bg-gradient-to-br from-brand-400 via-brand-600 to-brand-800 text-white shadow-[0_10px_20px_-8px_rgba(37,99,235,0.75)]",
+  emerald:
+    "bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-[0_10px_20px_-8px_rgba(5,150,105,0.75)]",
+  amber:
+    "bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-[0_10px_20px_-8px_rgba(217,119,6,0.75)]",
+  violet:
+    "bg-gradient-to-br from-violet-400 to-violet-600 text-white shadow-[0_10px_20px_-8px_rgba(124,58,237,0.75)]",
+  navy:
+    "bg-gradient-to-br from-navy-500 via-navy-800 to-navy-950 text-white shadow-[0_10px_20px_-8px_rgba(27,42,74,0.8)]",
+  red: "bg-gradient-to-br from-red-400 to-red-600 text-white shadow-[0_10px_20px_-8px_rgba(220,38,38,0.75)]",
+};
+
+const TONE_GLOW: Record<Tone, string> = {
+  brand: "bg-brand-200/70",
+  emerald: "bg-emerald-200/70",
+  amber: "bg-amber-200/70",
+  violet: "bg-violet-200/70",
+  navy: "bg-navy-200/70",
+  red: "bg-red-200/70",
 };
 
 function KpiCard({
@@ -53,30 +67,42 @@ function KpiCard({
   to?: string;
 }) {
   const inner = (
-    <Card className="group h-full p-5 transition hover:-translate-y-0.5 hover:shadow-pop">
-      <div className="flex items-start justify-between gap-3">
+    <Card className="group relative h-full overflow-hidden p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
+      <div
+        className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full ${TONE_GLOW[tone]} opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-70`}
+      />
+      <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[12px] font-bold text-slate-500">{label}</p>
-          <p className="mt-2 flex items-baseline gap-1">
-            <span className="text-[30px] font-black leading-none tracking-tight text-navy-900">
+          <p className="text-[11.5px] font-extrabold uppercase tracking-[0.05em] text-slate-500">
+            {label}
+          </p>
+          <p className="mt-2.5 flex items-baseline gap-1.5">
+            <span className="text-[34px] font-black leading-none tracking-[-0.035em] text-navy-950 tabular-nums">
               {value}
             </span>
-            {unit && <span className="text-sm font-extrabold text-slate-400">{unit}</span>}
+            {unit && <span className="text-[13px] font-extrabold text-slate-400">{unit}</span>}
           </p>
         </div>
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${TONE_BG[tone]}`}>
-          <Icon size={21} />
+        <span
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] ring-1 ring-inset ring-white/40 ${TONE_TILE[tone]}`}
+        >
+          <Icon size={22} strokeWidth={2.1} />
         </span>
       </div>
-      {children}
+      <div className="relative">{children}</div>
       {to && (
-        <div className="mt-3 flex items-center gap-1 text-[11.5px] font-bold text-brand-600 opacity-0 transition group-hover:opacity-100">
-          자세히 보기 <ArrowRight size={13} />
+        <div className="relative mt-3.5 flex items-center gap-1 text-[11.5px] font-black text-brand-600 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100">
+          자세히 보기 <ArrowRight size={13} strokeWidth={2.6} />
         </div>
       )}
     </Card>
   );
-  if (to) return <Link to={to} className="block h-full">{inner}</Link>;
+  if (to)
+    return (
+      <Link to={to} className="block h-full">
+        {inner}
+      </Link>
+    );
   return inner;
 }
 

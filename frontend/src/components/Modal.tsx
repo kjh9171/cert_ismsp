@@ -38,7 +38,7 @@ export function Modal({ open, onClose, title, children, footer, size = "md" }: M
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy-900/55 p-3 backdrop-blur-[2px] sm:p-6"
+      className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy-950/55 p-3 backdrop-blur-[3px] animate-fade-in sm:p-6"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -46,27 +46,28 @@ export function Modal({ open, onClose, title, children, footer, size = "md" }: M
       <div
         role="dialog"
         aria-modal="true"
-        className={`card my-4 w-full ${WIDTH[size]} animate-[modalIn_.16s_ease-out]`}
+        className={`card my-4 w-full ${WIDTH[size]} overflow-hidden rounded-2xl shadow-pop animate-fade-up`}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
-          <h3 className="text-[15px] font-extrabold text-navy-800">{title}</h3>
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 bg-gradient-to-r from-white to-slate-50/70 px-6 py-4">
+          <h3 className="flex min-w-0 items-center gap-2 text-[15.5px] font-black tracking-[-0.015em] text-navy-900">
+            {title}
+          </h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-ink"
+            className="icon-btn -mr-1.5"
             aria-label="닫기"
           >
             <X size={18} />
           </button>
         </div>
-        <div className="max-h-[72vh] overflow-y-auto px-5 py-4">{children}</div>
+        <div className="max-h-[72vh] overflow-y-auto px-6 py-5">{children}</div>
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2 rounded-b-xl border-t border-slate-200 bg-slate-50 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200/80 bg-slate-50/80 px-6 py-4">
             {footer}
           </div>
         )}
       </div>
-      <style>{`@keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(.99);} to { opacity:1; transform:none; } }`}</style>
     </div>
   );
 }
@@ -97,8 +98,10 @@ export function ConfirmDialog({
       open={open}
       onClose={loading ? () => {} : onClose}
       title={
-        <span className="flex items-center gap-2 text-red-700">
-          <AlertTriangle size={18} />
+        <span className="flex items-center gap-2.5 text-red-700">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 ring-1 ring-inset ring-red-600/15">
+            <AlertTriangle size={17} />
+          </span>
           {title}
         </span>
       }
@@ -115,7 +118,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="text-sm leading-relaxed text-slate-600">{message}</div>
+      <div className="pl-[42px] text-[13px] font-medium leading-relaxed text-slate-600">{message}</div>
     </Modal>
   );
 }

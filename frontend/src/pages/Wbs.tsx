@@ -447,14 +447,14 @@ function TaskRow({
           <div key={i} className="absolute inset-y-0 border-l border-slate-100" style={{ left: i * WEEK_W, width: WEEK_W }} />
         ))}
         <div
-          className="absolute flex h-[19px] cursor-default items-center overflow-hidden rounded-[5px] px-1.5 text-[10px] font-bold text-white"
+          className="gantt-bar absolute flex h-[20px] cursor-default items-center overflow-hidden rounded-[6px] px-1.5 text-[10px] font-bold text-white"
           style={{
             left: barLeft,
             width: barWidth,
             top: "50%",
             transform: "translateY(-50%)",
-            background: WBS_BAR_COLOR[task.status],
-            boxShadow: "inset 0 -2px 0 rgba(0,0,0,0.14)",
+            background: `linear-gradient(180deg, ${WBS_BAR_COLOR[task.status]} 0%, ${WBS_BAR_COLOR[task.status]} 55%, rgba(0,0,0,0.18) 130%), ${WBS_BAR_COLOR[task.status]}`,
+            boxShadow: "0 2px 6px -1px rgba(10,19,38,0.35), inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -2px 0 rgba(0,0,0,0.12)",
           }}
           title={`${task.code} ${task.title}\n${task.startDate} ~ ${task.endDate} (${task.endWeek}주차 종료)\n상태: ${WBS_STATUS_LABEL[task.status]} · ${task.progress}%`}
         >
